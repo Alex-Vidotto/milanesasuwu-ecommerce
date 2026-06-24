@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { useProducts } from '../hooks/useProducts';
 import CardProduct from '../components/CardProduct';
 
+//pagina principal, lo destacable es el link a productos y los productos destacados, que son 8 productos random de la api, si no hay productos va a mostrar un error, si esta cargando va a mostrar un spinner
+
 const Home = () => {
     const { products, loading, error } = useProducts();
 

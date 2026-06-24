@@ -2,22 +2,7 @@ import { Container, TextField, Button, Typography, Box } from '@mui/material';
 import { useUser } from '../contexts/UserContext';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from '../hooks/useForm';
-
-const validarLogin = (valores) => {
-    const errores = {};
-    if (!valores.email) {
-        errores.email = 'El correo electrónico es obligatorio.';
-    } else if (!valores.email.includes('@')) {
-        errores.email = 'El formato del email no es válido (falta @).';
-    }
-
-    if (!valores.password) {
-        errores.password = 'La contraseña es obligatoria.';
-    } else if (valores.password.length < 6) {
-        errores.password = 'Debe tener un mínimo de 6 caracteres.';
-    }
-    return errores;
-};
+import { validarLogin } from '../utils/validators';
 
 const Login = () => {
     const { login } = useUser();

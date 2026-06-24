@@ -6,6 +6,9 @@ import CardProduct from '../components/CardProduct';
 import ProductFilters from '../components/ProductFilters';
 import PaginationControls from '../components/PaginationControls';
 
+//pagina de productos, lo destacable es que tiene filtros de busqueda y categoria, ademas de paginacion, si no hay productos va a mostrar un error, si esta cargando va a mostrar un spinner, si no hay productos que mostrar va a mostrar un mensaje de info
+//se podria refactorizar para que los filtros y la paginacion sean componentes separados
+
 const Productos = () => {
     const [search, setSearch] = useState('');
     const [categoryId, setCategoryId] = useState('');

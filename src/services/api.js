@@ -1,4 +1,4 @@
-const BASE_URL = 'https://api.escuelajs.co/api/v1';
+const BASE_URL = import.meta.env.VITE_API_URL || 'https://api.escuelajs.co/api/v1';
 
 export const apiService = {
     getProducts: async (limit = 8, offset = 0, title = '', categoryId = '') => {

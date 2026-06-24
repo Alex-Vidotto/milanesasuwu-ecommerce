@@ -1,22 +1,16 @@
 import { Card, CardMedia, CardContent, Typography, Button, CardActions } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import { obtenerImagenValida } from '../utils/imageUtils';
 
 const CardProduct = ({ producto }) => {
   const navigate = useNavigate();
-
-  const obtenerImagenValida = (url) => {
-    if (!url || url.includes('placeimg.com')) {
-      return `https://picsum.photos/id/${producto.id + 10}/300/300`;
-    }
-    return url;
-  };
 
   return (
     <Card sx={{ height: '100%', width: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
       <CardMedia
         component="img"
         height="220"
-        image={obtenerImagenValida(producto.images?.[0])}
+        image={obtenerImagenValida(producto)}
         alt={producto.title}
         sx={{ objectFit: 'cover' }}
       />

@@ -3,12 +3,16 @@ import React, { createContext, useState, useContext, useEffect } from 'react';
 export const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
-    const [carrito, setCarrito] = useState([]);
+    const [carrito, setCarrito] = useState(() => {
+        const stored = localStorage.getItem('carrito');
+        return stored ? JSON.parse(stored) : [];
+    });
     const [total, setTotal] = useState(0);
 
     useEffect(() => {
         const nuevoTotal = carrito.reduce((acc, item) => acc + item.price * item.cantidad, 0);
         setTotal(nuevoTotal);
+        localStorage.setItem('carrito', JSON.stringify(carrito));
     }, [carrito]);
 
     const agregarProducto = (producto) => {

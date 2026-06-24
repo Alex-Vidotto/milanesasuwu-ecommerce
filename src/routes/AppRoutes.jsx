@@ -12,6 +12,8 @@ import Perfil from '../pages/Perfil';
 import Contacto from '../pages/Contacto';
 import NotFound from '../pages/NotFound';
 
+//aca metemos todas la rutas que queremos mostrar en la app, si hay una nueva pagina como balance tendria un path="/balance" y un elemento={<Balance />} y asi sucesivamente, si no encuentra la ruta va a mostrar el notfound
+
 const AppRoutes = () => {
   return (
     <Routes>
