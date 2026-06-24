@@ -28,8 +28,19 @@ const Productos = () => {
     const disabledNext = products.length < LIMIT;
 
     return (
-        <Container maxWidth="lg">
-            <Typography variant="h4" fontWeight="bold" sx={{ mb: 4 }}>Listado de Estafas</Typography>
+        <Container maxWidth="lg" sx={{ py: 4 }}>
+            <Typography
+                variant="h4"
+                fontWeight="bold"
+                sx={{
+                    mb: 4,
+                    borderLeft: '4px solid #C9A84C',
+                    pl: 2,
+                    color: '#E8E8E8',
+                }}
+            >
+                Listado de Estafas
+            </Typography>
 
             <ProductFilters
                 search={search}

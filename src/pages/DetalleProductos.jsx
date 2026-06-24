@@ -15,7 +15,14 @@ const DetalleProductos = () => {
 
     return (
         <Container maxWidth="lg">
-            <Button variant="outlined" onClick={() => navigate(-1)} sx={{ mb: 4 }}>Volver</Button>
+            <Button
+                variant="outlined"
+                color="primary"
+                onClick={() => navigate(-1)}
+                sx={{ mb: 4, borderColor: 'rgba(201,168,76,0.4)' }}
+            >
+                Volver
+            </Button>
 
             <Box
                 sx={{
@@ -28,22 +35,50 @@ const DetalleProductos = () => {
                     <img
                         src={imagenValida}
                         alt={producto.title}
-                        style={{ width: '100%', borderRadius: 8, maxHeight: 450, objectFit: 'cover' }}
+                        style={{
+                            width: '100%',
+                            borderRadius: 16,
+                            maxHeight: 450,
+                            objectFit: 'cover',
+                            border: '2px solid rgba(201,168,76,0.25)',
+                            boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
+                        }}
                     />
                 </Box>
 
                 <Box sx={{ flex: 1 }}>
-                    <Typography variant="h3" fontWeight="bold" gutterBottom>{producto.title}</Typography>
+                    <Typography
+                        variant="h3"
+                        gutterBottom
+                        sx={{ fontWeight: 'bold', color: '#E8E8E8' }}
+                    >
+                        {producto.title}
+                    </Typography>
 
-                    <Typography variant="h4" color="primary" fontWeight="bold" sx={{ my: 2 }}>
+                    <Typography
+                        variant="h4"
+                        sx={{ my: 2, color: '#C9A84C', fontWeight: 800 }}
+                    >
                         ${producto.price}
                     </Typography>
 
-                    <Typography variant="subtitle1" color="text.secondary" sx={{ mb: 2 }}>
+                    <Typography
+                        variant="subtitle1"
+                        sx={{
+                            mb: 2,
+                            color: 'text.secondary',
+                            textTransform: 'uppercase',
+                            letterSpacing: '0.05em',
+                            fontSize: '0.85rem',
+                        }}
+                    >
                         Categoría: {producto.category?.name || 'Varios'}
                     </Typography>
 
-                    <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.8, mb: 4 }}>
+                    <Typography
+                        variant="body1"
+                        sx={{ lineHeight: 1.9, mb: 4, color: 'text.secondary' }}
+                    >
                         {producto.description}
                     </Typography>
 
@@ -53,6 +88,7 @@ const DetalleProductos = () => {
                             color="primary"
                             size="large"
                             onClick={() => agregarProducto(producto)}
+                            sx={{ px: 5, py: 1.5, fontWeight: 700 }}
                         >
                             Agregar al Carrito
                         </Button>

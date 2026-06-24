@@ -18,7 +18,18 @@ const ProductFilters = ({ search, handleSearchChange, categoryId, handleCategory
     };
 
     return (
-        <Box sx={{ display: 'flex', gap: 2, mb: 4, flexDirection: { xs: 'column', sm: 'row' } }}>
+        <Box
+            sx={{
+                display: 'flex',
+                gap: 2,
+                mb: 4,
+                flexDirection: { xs: 'column', sm: 'row' },
+                p: 3,
+                borderRadius: 3,
+                background: 'rgba(255,255,255,0.02)',
+                border: '1px solid rgba(201,168,76,0.15)',
+            }}
+        >
             <TextField
                 label="Buscar producto por nombre..."
                 variant="outlined"
