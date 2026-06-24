@@ -27,3 +27,4 @@ dist-ssr
 .agent/
 node_modules/
 node_modules
+.env
