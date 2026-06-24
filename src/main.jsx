@@ -1,3 +1,4 @@
+import { StrictMode } from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import AppRoutes from './routes/AppRoutes';
@@ -10,7 +11,7 @@ import './index.css';
 // UserProvider y cartProvider son para que funcione el carrito y el login en toda la app
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
+  <StrictMode>
     <BrowserRouter>
       <UserProvider>
         <CartProvider>
@@ -19,5 +20,5 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         </CartProvider>
       </UserProvider>
     </BrowserRouter>
-  </React.StrictMode>
+  </StrictMode>
 );
