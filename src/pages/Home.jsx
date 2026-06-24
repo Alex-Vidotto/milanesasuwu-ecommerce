@@ -1,0 +1,58 @@
+import { Container, Typography, Box, Button, CircularProgress, Alert } from '@mui/material';
+import { Link } from 'react-router-dom';
+import { useProducts } from '../hooks/useProducts';
+import CardProduct from '../components/CardProduct';
+
+const Home = () => {
+    const { products, loading, error } = useProducts();
+
+    const productosDestacados = [...products]
+        .sort(() => 0.5 - Math.random())
+        .slice(0, 8);
+
+    return (
+        <Box>
+            <Box sx={{ bgcolor: '#e3f2fd', py: 8, textAlign: 'center', mb: 6 }}>
+                <Container maxWidth="md">
+                    <Typography variant="h2" component="h1" fontWeight="bold" gutterBottom color="primary">
+                        Bienvenido a MilanesasUwU Store
+                    </Typography>
+                    <Typography variant="h5" color="text.secondary">
+                        Encuentra las mejores estafas de japon.
+                    </Typography>
+                    <Button variant="contained" color="primary" size="large" component={Link} to="/productos">
+                        Ver Productos
+                    </Button>
+                </Container>
+            </Box>
+
+            <Container maxWidth="lg">
+                <Typography variant="h4" fontWeight="bold" gutterBottom sx={{ mb: 4 }}>
+                    Estafas Destacadas
+                </Typography>
+                {loading && (
+                    <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}><CircularProgress /></Box>
+                )}
+                {error && <Alert severity="error">{error}</Alert>}
+
+                <Box
+                    sx={{
+                        display: 'grid',
+                        gridTemplateColumns: {
+                            xs: '1fr',
+                            sm: 'repeat(2, 1fr)',
+                            md: 'repeat(3, 1fr)',
+                        },
+                        gap: 3
+                    }}
+                >
+                    {productosDestacados.map((producto) => (
+                        <CardProduct key={producto.id} producto={producto} />
+                    ))}
+                </Box>
+            </Container>
+        </Box>
+    );
+};
+
+export default Home;

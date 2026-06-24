@@ -1,0 +1,41 @@
+import React, { createContext, useState, useContext, useEffect } from 'react';
+
+export const CartContext = createContext();
+
+export const CartProvider = ({ children }) => {
+    const [carrito, setCarrito] = useState([]);
+    const [total, setTotal] = useState(0);
+
+    useEffect(() => {
+        const nuevoTotal = carrito.reduce((acc, item) => acc + item.price * item.cantidad, 0);
+        setTotal(nuevoTotal);
+    }, [carrito]);
+
+    const agregarProducto = (producto) => {
+        setCarrito((prev) => {
+            const existe = prev.find((item) => item.id === producto.id);
+            if (existe) {
+                return prev.map((item) =>
+                    item.id === producto.id ? { ...item, cantidad: item.cantidad + 1 } : item
+                );
+            }
+            return [...prev, { ...producto, cantidad: 1 }]; 
+        });
+    };
+
+    const eliminarProducto = (id) => {
+        setCarrito((prev) => prev.filter((item) => item.id !== id));
+    };
+
+    const vaciarCarrito = () => {
+        setCarrito([]);
+    };
+
+    return (
+        <CartContext.Provider value={{ carrito, agregarProducto, eliminarProducto, vaciarCarrito, total }}>
+            {children}
+        </CartContext.Provider>
+    );
+};
+
+export const useCart = () => useContext(CartContext);
