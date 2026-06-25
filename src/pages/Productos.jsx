@@ -32,7 +32,7 @@ const Productos = () => {
 
     return (
         <Container maxWidth="lg">
-            <Typography variant="h4" fontWeight="bold" sx={{ mb: 4 }}>Listado de Estafas</Typography>
+            <Typography variant="h4" fontWeight="bold" sx={{ mb: 4 }}>Listado de productos</Typography>
 
             <ProductFilters
                 search={search}
@@ -46,7 +46,7 @@ const Productos = () => {
             {error && <Alert severity="error">{error}</Alert>}
 
             {!loading && !error && (
-                <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1fr 1fr 1fr 1fr' }, gap: 3, mb: 4 }}>
+                <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1fr 1fr 1fr' }, gap: 3, mb: 4 }}>
                     {products.map((prod) => (
                         <Box key={prod.id}>
                             <CardProduct producto={prod} />

@@ -20,7 +20,7 @@ const Home = () => {
                         Bienvenido a MilanesasUwU Store
                     </Typography>
                     <Typography variant="h5" color="text.secondary">
-                        Encuentra las mejores estafas de japon.
+                        Encuentra las mejores productos de japon.
                     </Typography>
                     <Button variant="contained" color="primary" size="large" component={Link} to="/productos">
                         Ver Productos
