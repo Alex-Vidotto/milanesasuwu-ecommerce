@@ -12,19 +12,19 @@ export const apiService = {
         }
 
         const response = await fetch(url);
-        if (!response.ok) throw new Error('Error al obtener las estafas desde el servidor');
+        if (!response.ok) throw new Error('Error al obtener productos desde el servidor');
         return response.json();
     },
 
     getProductById: async (id) => {
         const response = await fetch(`${BASE_URL}/products/${id}`);
-        if (!response.ok) throw new Error('Error al obtener el detalle de la estafa');
+        if (!response.ok) throw new Error('Error al obtener el detalle del producto');
         return response.json();
     },
 
     getCategories: async () => {
         const response = await fetch(`${BASE_URL}/categories`);
-        if (!response.ok) throw new Error('Error al obtener las categorias de la estafa');
+        if (!response.ok) throw new Error('Error al obtener las categorias de los productos');
         return response.json();
     }
 };

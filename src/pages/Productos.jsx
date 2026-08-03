@@ -65,7 +65,7 @@ const Productos = () => {
             )}
 
             {!loading && !error && products.length === 0 && (
-                <Alert severity="info">Buscaste una estafa que no la tenemos aun.</Alert>
+                <Alert severity="info">Buscaste un producto que no tenemos en stock.</Alert>
             )}
         </Container>
     );

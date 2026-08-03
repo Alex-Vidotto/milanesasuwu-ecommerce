@@ -19,7 +19,7 @@ const Footer = () => {
                             MilanesasUwU Store
                         </Typography>
                         <Typography variant="body2">
-                            La mejor tienda de estafas de japon.
+                            La mejor tienda de productos de dudosa calidad de japon.
                         </Typography>
                     </Box>
 

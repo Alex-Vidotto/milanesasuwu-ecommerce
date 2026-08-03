@@ -30,7 +30,7 @@ const Home = () => {
 
             <Container maxWidth="lg">
                 <Typography variant="h4" fontWeight="bold" gutterBottom sx={{ mb: 4 }}>
-                    Estafas Destacadas
+                    Productos Destacados
                 </Typography>
                 {loading && (
                     <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}><CircularProgress /></Box>
