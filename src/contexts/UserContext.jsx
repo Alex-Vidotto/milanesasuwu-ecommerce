@@ -9,6 +9,11 @@ export const UserProvider = ({ children }) => {
     });
 
     const login = (email, password) => {
+
+        if (password.length < 6) {
+            return { success: false, message: 'Contraseña incorrecta' };
+        }
+
         const newUser = { nombre: email.split('@')[0], email };
         setUsuario(newUser);
         localStorage.setItem('usuario', JSON.stringify(newUser));
