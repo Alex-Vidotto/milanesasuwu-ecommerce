@@ -1,14 +1,21 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import { Container, Typography, Button, Box, CircularProgress, Alert } from '@mui/material';
+import { Container, Typography, Button, Box, CircularProgress, Alert, Snackbar } from '@mui/material';
 import { useCart } from '../contexts/CartContext';
 import { useProductDetail } from '../hooks/useProductDetail';
+import { useState } from 'react';
 
 const DetalleProductos = () => {
     const { id } = useParams();
     const navigate = useNavigate();
     const { agregarProducto } = useCart();
+    const [productoAgregado, setProductoAgregado] = useState(false);
 
     const { producto, loading, error, imagenValida } = useProductDetail(id);
+
+    const handleAgregarProducto = () => {
+        agregarProducto(producto);
+        setProductoAgregado(true)
+    }
 
     if (loading) return <Box sx={{ display: 'flex', justifyContent: 'center', mt: 8 }}><CircularProgress /></Box>;
     if (error || !producto) return <Container sx={{ mt: 4 }}><Alert severity="error">Producto no encontrado</Alert></Container>;
@@ -52,13 +59,20 @@ const DetalleProductos = () => {
                             variant="contained"
                             color="primary"
                             size="large"
-                            onClick={() => agregarProducto(producto)}
+                            onClick={handleAgregarProducto}
                         >
                             Agregar al Carrito
                         </Button>
                     </Box>
                 </Box>
             </Box>
+            <Snackbar
+                open={productoAgregado}
+                autoHideDuration={3000}
+                onClose={() => setProductoAgregado(false)}
+                message="Producto agregado al carrito"
+                anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+            />
         </Container>
     );
 };
