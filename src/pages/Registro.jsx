@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Container, TextField, Button, Typography, Box, Alert } from '@mui/material';
 import { useUser } from '../contexts/UserContext';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useForm } from '../hooks/useForm';
 import { validarRegistro } from '../utils/validators';
 

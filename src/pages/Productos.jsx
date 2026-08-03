@@ -2,20 +2,19 @@ import { useState } from 'react';
 import { Container, Box, Typography, CircularProgress, Alert } from '@mui/material';
 import { useProducts } from '../hooks/useProducts';
 import { useCategories } from '../hooks/useCategories';
+import { usePagination } from '../hooks/usePagination';
 import CardProduct from '../components/CardProduct';
 import ProductFilters from '../components/ProductFilters';
 import PaginationControls from '../components/PaginationControls';
 
-//pagina de productos, lo destacable es que tiene filtros de busqueda y categoria, ademas de paginacion, si no hay productos va a mostrar un error, si esta cargando va a mostrar un spinner, si no hay productos que mostrar va a mostrar un mensaje de info
-//se podria refactorizar para que los filtros y la paginacion sean componentes separados
-
 const Productos = () => {
     const [search, setSearch] = useState('');
     const [categoryId, setCategoryId] = useState('');
-    const [paginaActual, setPaginaActual] = useState(1);
+
+    const { paginaActual, setPaginaActual, disabledPrev } = usePagination(1);
 
     const { products, loading, error, LIMIT } = useProducts(paginaActual, search, categoryId);
-    const { categories } = useCategories();
+    const { categories, error: errorCategorias } = useCategories();
 
     const handleSearchChange = (e) => {
         setSearch(e.target.value);
@@ -27,12 +26,13 @@ const Productos = () => {
         setPaginaActual(1);
     };
 
-    const disabledPrev = paginaActual === 1;
-    const disabledNext = products.length < LIMIT;
+    const isNextDisabled = products.length < LIMIT;
 
     return (
         <Container maxWidth="lg">
             <Typography variant="h4" fontWeight="bold" sx={{ mb: 4 }}>Listado de productos</Typography>
+
+            {errorCategorias && <Alert severity="warning" sx={{ mb: 2 }}>{errorCategorias}</Alert>}
 
             <ProductFilters
                 search={search}
@@ -55,17 +55,17 @@ const Productos = () => {
                 </Box>
             )}
 
-            {!loading && !error && products.length > 0 && (
+            {!loading && !error && (products.length > 0 || paginaActual > 1) && (
                 <PaginationControls
                     paginaActual={paginaActual}
                     disabledPrev={disabledPrev}
-                    disabledNext={disabledNext}
+                    disabledNext={isNextDisabled}
                     setPaginaActual={setPaginaActual}
                 />
             )}
 
-            {!loading && !error && products.length === 0 && (
-                <Alert severity="info">Buscaste un producto que no tenemos en stock.</Alert>
+            {!loading && !error && products.length === 0 && paginaActual === 1 && (
+                <Alert severity="info">No encontramos productos que coincidan con tu búsqueda.</Alert>
             )}
         </Container>
     );

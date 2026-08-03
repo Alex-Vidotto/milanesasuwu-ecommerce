@@ -1,17 +1,23 @@
 import { Container, Typography, Box, Alert, Paper } from '@mui/material';
 import { useUser } from '../contexts/UserContext';
 import { useCart } from '../contexts/CartContext';
+import { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const Perfil = () => {
     const { usuario } = useUser();
     const { carrito } = useCart();
+    const navigate = useNavigate();
+
+
+    useEffect(() => {
+        if (!usuario) {
+            navigate('/login');
+        }
+    }, [usuario, navigate]);
 
     if (!usuario) {
-        return (
-            <Container maxWidth="sm" sx={{ mt: 4 }}>
-                <Alert severity="warning">Debes iniciar sesión para visualizar tu perfil.</Alert>
-            </Container>
-        );
+        return null;
     }
 
     return (
