@@ -1,4 +1,5 @@
 import { Box, Container, Typography, Link } from '@mui/material';
+import { Link as RouterLink } from 'react-router-dom';
 
 const Footer = () => {
     return (

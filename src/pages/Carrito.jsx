@@ -2,9 +2,11 @@ import { Container, Typography, Box, Button, Grid, IconButton, Divider } from '@
 import DeleteIcon from '@mui/icons-material/Delete';
 import { useCart } from '../contexts/CartContext';
 import { useNavigate } from 'react-router-dom';
+import AddIcon from '@mui/icons-material/Add';
+import RemoveIcon from '@mui/icons-material/Remove';
 
 const Carrito = () => {
-    const { carrito, eliminarProducto, vaciarCarrito, total } = useCart();
+    const { carrito, eliminarProducto, vaciarCarrito, total, agregarProducto, restarProducto } = useCart();
     const navigate = useNavigate();
 
     if (carrito.length === 0) {
@@ -15,6 +17,18 @@ const Carrito = () => {
             </Container>
         );
     }
+
+    const handleEliminarItem = (id) => {
+        if (window.confirm("Esta seguro de eliminar todos los elementos de este producto?")) {
+            eliminarProducto(id);
+        }
+    };
+
+    const handleVaciar = () => {
+        if (window.confirm("Estas seguro de eliminar del carrito este producto?")) {
+            vaciarCarrito();
+        }
+    };
 
     return (
         <Container maxWidth="md">
@@ -28,12 +42,19 @@ const Carrito = () => {
                                     <img src={item.images && item.images[0]} alt={item.title} style={{ width: 60, height: 60, objectFit: 'cover', borderRadius: 4 }} />
                                     <Box>
                                         <Typography variant="subtitle1" fontWeight="bold">{item.title}</Typography>
-                                        <Typography variant="body2" color="text.secondary">Cantidad: {item.cantidad} | Precio unitario: ${item.price}</Typography>
+                                        <Typography variant="body2" color="text.secondary">
+                                            Precio unitario: ${item.price.toFixed(2)}
+                                        </Typography>
+                                        <Box sx={{ display: 'flex', alignItems: 'center', mt: 1 }}>
+                                            <IconButton size="small" onClick={() => restarProducto(item.id)}><RemoveIcon /></IconButton>
+                                            <Typography sx={{ mx: 1 }}>{item.cantidad}</Typography>
+                                            <IconButton size="small" onClick={() => agregarProducto(item)}><AddIcon /></IconButton>
+                                        </Box>
                                     </Box>
                                 </Box>
                                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
-                                    <Typography variant="subtitle1" fontWeight="bold">${item.price * item.cantidad}</Typography>
-                                    <IconButton color="error" onClick={() => eliminarProducto(item.id)}>
+                                    <Typography variant="subtitle1" fontWeight="bold">${(item.price * item.cantidad).toFixed(2)}</Typography>
+                                    <IconButton color="error" onClick={() => handleEliminarItem(item.id)}>
                                         <DeleteIcon />
                                     </IconButton>
                                 </Box>
@@ -44,8 +65,8 @@ const Carrito = () => {
                 </Grid>
             </Grid>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 4 }}>
-                <Button variant="outlined" color="error" onClick={vaciarCarrito}>Vaciar Carrito</Button>
-                <Typography variant="h5" fontWeight="bold">Total: ${total}</Typography>
+                <Button variant="outlined" color="error" onClick={handleVaciar}>Vaciar Carrito</Button>
+                <Typography variant="h5" fontWeight="bold">Total: ${total.toFixed(2)}</Typography>
             </Box>
         </Container>
     );

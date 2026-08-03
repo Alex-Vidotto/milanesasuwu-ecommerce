@@ -23,7 +23,24 @@ export const CartProvider = ({ children }) => {
                     item.id === producto.id ? { ...item, cantidad: item.cantidad + 1 } : item
                 );
             }
-            return [...prev, { ...producto, cantidad: 1 }]; 
+            return [...prev, { ...producto, cantidad: 1 }];
+        });
+    };
+
+    const restarProducto = (id) => {
+        setCarrito((prev) => {
+            const lista = Array.isArray(prev) ? prev : [];
+            const producto = lista.find((item) => item.id == id);
+
+            if (!producto) return lista;
+
+            if (producto.cantidad <= 1) {
+                return lista;
+            } else {
+                return prev.map((item) =>
+                    item.id === id ? { ...item, cantidad: item.cantidad - 1 } : item
+                );
+            }
         });
     };
 
@@ -36,7 +53,7 @@ export const CartProvider = ({ children }) => {
     };
 
     return (
-        <CartContext.Provider value={{ carrito, agregarProducto, eliminarProducto, vaciarCarrito, total }}>
+        <CartContext.Provider value={{ carrito, agregarProducto, restarProducto, eliminarProducto, vaciarCarrito, total }}>
             {children}
         </CartContext.Provider>
     );
