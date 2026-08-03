@@ -1,12 +1,14 @@
-import { Container, TextField, Button, Typography, Box } from '@mui/material';
+import { useState } from 'react';
+import { Container, TextField, Button, Typography, Box, Alert } from '@mui/material';
 import { useUser } from '../contexts/UserContext';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from '../hooks/useForm';
 import { validarRegistro } from '../utils/validators';
 
 const Registro = () => {
     const { registro } = useUser();
     const navigate = useNavigate();
+    const [errorReg, setErrorReg] = useState('');
 
     const { form, errors, handleChange, handleSubmit } = useForm(
         { nombre: '', email: '', password: '', confirmPassword: '' },
@@ -14,8 +16,13 @@ const Registro = () => {
     );
 
     const realizarRegistro = () => {
-        registro(form.nombre, form.email, form.password);
-        navigate('/perfil');
+
+        const result = registro(form.nombre, form.email, form.password);
+        if (result.success) {
+            navigate('/login', { state: { mensajeExito: 'Registro exitoso, por favor inicie sesion' } });
+        } else {
+            setErrorReg(result.message)
+        }
     };
 
     return (
@@ -23,6 +30,7 @@ const Registro = () => {
             <Box sx={{ mt: 4, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 <Typography variant="h4" fontWeight="bold" sx={{ mb: 3 }}>Crear Cuenta</Typography>
 
+                {errorReg && <Alert severity='error' sx={{ width: '100%', mb: 2 }}>{errorReg}</Alert>}
                 <Box component="form" onSubmit={(e) => handleSubmit(e, realizarRegistro)} sx={{ width: '100%' }}>
                     <TextField margin="normal" fullWidth label="Nombre" name="nombre" value={form.nombre} onChange={handleChange} error={!!errors.nombre} helperText={errors.nombre} />
                     <TextField margin="normal" fullWidth label="Email" name="email" value={form.email} onChange={handleChange} error={!!errors.email} helperText={errors.email} />

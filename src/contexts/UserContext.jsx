@@ -4,32 +4,43 @@ export const UserContext = createContext();
 
 export const UserProvider = ({ children }) => {
     const [usuario, setUsuario] = useState(() => {
-        const stored = localStorage.getItem('usuario');
+        const stored = localStorage.getItem('usuarioActivo');
         return stored ? JSON.parse(stored) : null;
     });
 
     const login = (email, password) => {
 
-        if (password.length < 6) {
-            return { success: false, message: 'Contraseña incorrecta' };
-        }
+        const usuariosGuardados = JSON.parse(localStorage.getItem('usuariosRegistrados')) || [];
 
-        const newUser = { nombre: email.split('@')[0], email };
-        setUsuario(newUser);
-        localStorage.setItem('usuario', JSON.stringify(newUser));
-        return true;
+        const usuarioEncontrado = usuariosGuardados.find(u => u.email === email && u.password === password);
+
+        if (usuarioEncontrado) {
+            setUsuario(usuarioEncontrado);
+            localStorage.setItem('usuarioActivo', JSON.stringify(usuarioEncontrado));
+            return { success: true };
+        } else {
+            return { success: false, message: "Correo o contraseña incorrectos." };
+        }
     };
 
     const logout = () => {
         setUsuario(null);
-        localStorage.removeItem('usuario');
+        localStorage.removeItem('usuarioActivo');
     };
 
     const registro = (nombre, email, password) => {
-        const newUser = { nombre, email };
-        setUsuario(newUser);
-        localStorage.setItem('usuario', JSON.stringify(newUser));
-        return true;
+        const usuariosGuardados = JSON.parse(localStorage.getItem('usuariosRegistrados')) || [];
+
+        const existe = usuariosGuardados.some(u => u.email === email);
+        if (existe) {
+            return { success: false, message: 'El correo ya esta registrado' };
+        }
+
+        const newUser = { nombre, email, password };
+        usuariosGuardados.push(newUser);
+
+        localStorage.setItem('usuariosRegistrados', JSON.stringify(usuariosGuardados));
+        return { success: true };
     };
 
     return (
