@@ -17,7 +17,12 @@ const DetalleProductos = () => {
         setProductoAgregado(true)
     }
 
-    if (loading) return <Box sx={{ display: 'flex', justifyContent: 'center', mt: 8 }}><CircularProgress /></Box>;
+    if (loading) return (
+        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mt: 8 }}>
+            <CircularProgress />
+            <Typography variant="body1" color="text.secondary" sx={{ mt: 2 }}>Cargando producto...</Typography>
+        </Box>
+    );
     if (error || !producto) return <Container sx={{ mt: 4 }}><Alert severity="error">Producto no encontrado</Alert></Container>;
 
     return (

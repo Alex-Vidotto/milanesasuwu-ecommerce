@@ -21,7 +21,9 @@ export const useProducts = (page = 1, search = '', categoryId = '') => {
             } catch (err) {
                 setError(err.message || 'Error con el servidor');
             } finally {
-                setLoading(false);
+                setTimeout(() => {
+                    setLoading(false);
+                }, 1500);
             }
         };
 

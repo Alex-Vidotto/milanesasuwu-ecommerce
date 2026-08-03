@@ -42,7 +42,12 @@ const Productos = () => {
                 categories={categories}
             />
 
-            {loading && <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}><CircularProgress /></Box>}
+            {loading && (
+                <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', my: 4 }}>
+                    <CircularProgress />
+                    <Typography variant="body1" color="text.secondary" sx={{ mt: 2 }}>Cargando productos...</Typography>
+                </Box>
+            )}
             {error && <Alert severity="error">{error}</Alert>}
 
             {!loading && !error && (
