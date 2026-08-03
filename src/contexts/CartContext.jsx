@@ -30,7 +30,7 @@ export const CartProvider = ({ children }) => {
     const restarProducto = (id) => {
         setCarrito((prev) => {
             const lista = Array.isArray(prev) ? prev : [];
-            const producto = lista.find((item) => item.id == id);
+            const producto = lista.find((item) => item.id === id);
 
             if (!producto) return lista;
 

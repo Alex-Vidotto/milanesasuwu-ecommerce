@@ -33,7 +33,7 @@ const Registro = () => {
                 {errorReg && <Alert severity='error' sx={{ width: '100%', mb: 2 }}>{errorReg}</Alert>}
                 <Box component="form" onSubmit={(e) => handleSubmit(e, realizarRegistro)} sx={{ width: '100%' }}>
                     <TextField margin="normal" fullWidth label="Nombre" name="nombre" value={form.nombre} onChange={handleChange} error={!!errors.nombre} helperText={errors.nombre} />
-                    <TextField margin="normal" fullWidth label="Email" name="email" value={form.email} onChange={handleChange} error={!!errors.email} helperText={errors.email} />
+                    <TextField margin="normal" fullWidth label="Email" name="email" type='email' value={form.email} onChange={handleChange} error={!!errors.email} helperText={errors.email} />
                     <TextField margin="normal" fullWidth label="Contraseña" type="password" name="password" value={form.password} onChange={handleChange} error={!!errors.password} helperText={errors.password} />
                     <TextField margin="normal" fullWidth label="Confirmar Contraseña" type="password" name="confirmPassword" value={form.confirmPassword} onChange={handleChange} error={!!errors.confirmPassword} helperText={errors.confirmPassword} />
 

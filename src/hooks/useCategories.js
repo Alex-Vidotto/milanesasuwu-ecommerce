@@ -21,5 +21,5 @@ export const useCategories = () => {
         fetchCategories();
     }, []);
 
-    return { categories, loading };
+    return { categories, loading, error };
 };

@@ -52,7 +52,7 @@ const Header = () => {
                         <>
                             <Button color="inherit" component={Link} to="/perfil">Hola, {usuario.nombre}</Button>
                             <Button color="error" variant="contained" size="small" onClick={() => { logout(); navigate('/'); }}>
-                                Salir
+                                Cerrar sesión
                             </Button>
                         </>
                     ) : (
