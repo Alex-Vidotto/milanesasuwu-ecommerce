@@ -36,9 +36,9 @@ const Footer = () => {
                         <Typography variant="h6" fontWeight="bold" gutterBottom>
                             Enlaces Rápidos
                         </Typography>
-                        <Link href="/productos" color="inherit" underline="hover" display="block">Productos</Link>
-                        <Link href="/contacto" color="inherit" underline="hover" display="block">Contacto</Link>
-                        <Link href="#" color="inherit" underline="hover" display="block">Instagram</Link>
+                        <Link component={RouterLink} to="/productos" color="inherit" underline="hover" display="block">Productos</Link>
+                        <Link component={RouterLink} to="/contacto" color="inherit" underline="hover" display="block">Contacto</Link>
+                        <Link component={RouterLink} to="#" color="inherit" underline="hover" display="block">Instagram</Link>
                     </Box>
                 </Box>
 
