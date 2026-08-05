@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+//solo sirve para aplicar un retraso cuando escribe buscando un producto
 
 export const useDebounce = (value, delay = 400) => {
     const [debouncedValue, setDebouncedValue] = useState(value);

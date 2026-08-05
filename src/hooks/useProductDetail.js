@@ -1,5 +1,6 @@
 import { apiService } from '../services/api';
 import { useFetch } from './useFetch';
+//trae los datos de un solo producto, deberia de mostrar una imagen si esta rota la de placeimg
 
 export const useProductDetail = (id) => {
     const { data: producto, loading, error } = useFetch(
@@ -14,3 +15,5 @@ export const useProductDetail = (id) => {
 
     return { producto: producto || null, loading, error, imagenValida };
 };
+
+//se usa en detalleproducto.jsx

@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import { Container, Typography, Button, Box, CircularProgress, Alert, Snackbar } from '@mui/material';
+import { Container, Typography, Button, Box, Alert, Snackbar } from '@mui/material';
 import { useCart } from '../contexts/CartContext';
 import { useProductDetail } from '../hooks/useProductDetail';
 import { useState } from 'react';
@@ -69,7 +69,7 @@ const DetalleProductos = () => {
             </Box>
             <Snackbar
                 open={productoAgregado}
-                autoHideDuration={3000}
+                autoHideDuration={2000}
                 onClose={() => setProductoAgregado(false)}
                 message="Producto agregado al carrito"
                 anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}

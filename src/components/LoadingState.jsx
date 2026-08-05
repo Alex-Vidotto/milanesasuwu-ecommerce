@@ -1,4 +1,5 @@
 import { Box, CircularProgress, Typography } from '@mui/material';
+//reutilizable de carga
 
 const LoadingState = ({ message = "Cargando..." }) => {
     return (

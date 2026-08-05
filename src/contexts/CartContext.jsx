@@ -1,9 +1,10 @@
 import { createContext, useState, useContext, useEffect } from 'react';
+//sirve para mantener el estado del carrito utilizando localStorage
 
 export const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
-    const [carrito, setCarrito] = useState(() => {
+    const [carrito, setCarrito] = useState(() => { //lee si hay items en el carrito antes de iniciarlo vacio
         const stored = localStorage.getItem('carrito');
         if (stored) {
             try {
@@ -13,10 +14,11 @@ export const CartProvider = ({ children }) => {
                 return [];
             }
         }
+        return [];
     });
-    const [total, setTotal] = useState(0);
+    const [total, setTotal] = useState(0); //suma el precio de los productos cada vez que se agrega o resta
 
-    useEffect(() => {
+    useEffect(() => { //se dispara cada vez que cambia el estado del carrito, recalcula el total y actucaliza el carrito
         const nuevoTotal = carrito.reduce((acc, item) => acc + item.price * item.cantidad, 0);
         setTotal(nuevoTotal);
         localStorage.setItem('carrito', JSON.stringify(carrito));
@@ -64,6 +66,9 @@ export const CartProvider = ({ children }) => {
             {children}
         </CartContext.Provider>
     );
+    //da contexto a sus hijos del carrito, mirar main.jsx
 };
 
 export const useCart = () => useContext(CartContext);
+
+//se utiliza en header, detalleprodiucto carrito y perfil

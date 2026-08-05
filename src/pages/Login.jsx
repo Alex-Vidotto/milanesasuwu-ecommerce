@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Container, TextField, Button, Typography, Box, Alert } from '@mui/material';
+import { TextField } from '@mui/material';
 import { useUser } from '../contexts/UserContext';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from '../hooks/useForm';
@@ -11,7 +11,7 @@ const Login = () => {
     const navigate = useNavigate();
     const location = useLocation();
 
-    const mensajeExito = location.state?.mensajeExito;
+    const mensajeExito = location.state?.mensajeExito; //aca llega el mensaje de bienvenida si te registraste bien
 
     const [errorAuth, setErrorAuth] = useState('');
 

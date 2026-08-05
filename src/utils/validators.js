@@ -1,3 +1,5 @@
+//logica pura, se lo pasa como segundo parametro al useform
+
 export const validarLogin = (valores) => {
     const errores = {};
     const errorEmail = validarEmail(valores.email);
@@ -46,7 +48,7 @@ export const validarContacto = (valores) => {
         errores.mensaje = 'El mensaje no puede estar vacio.';
     }
 
-    return errores;
+    return errores;//devuelve un clave valor vacio si no hay errores
 };
 
 const validarEmail = (email) => {

@@ -1,10 +1,10 @@
 import { useState } from 'react';
 
-export const useForm = (initialState = {}, validateFn = null) => {
+export const useForm = (initialState = {}, validateFn = null) => {//parametro de campos initialState y de validacion
     const [form, setForm] = useState(initialState);
     const [errors, setErrors] = useState({});
 
-    const handleChange = (e) => {
+    const handleChange = (e) => { //se actualiza por cada cambio del input
         const { name, value } = e.target;
         setForm({
             ...form,
@@ -31,7 +31,7 @@ export const useForm = (initialState = {}, validateFn = null) => {
             }
         }
 
-        callbackAction();
+        callbackAction(); //si no hay errores resliza el callback action pasando los datos al formulario ejemplo login
     };
 
     const resetForm = () => {
@@ -47,3 +47,5 @@ export const useForm = (initialState = {}, validateFn = null) => {
         resetForm
     };
 };
+
+//se usa en todos los formularios

@@ -12,7 +12,7 @@ const Header = () => {
     const navigate = useNavigate();
 
     const [anchorEl, setAnchorEl] = useState(null);
-    const open = Boolean(anchorEl);
+    const open = Boolean(anchorEl);//es tru cuando anchorEl tiene valor para el desplgable del menu
 
     const handleMenuClick = (event) => {
         setAnchorEl(event.currentTarget);

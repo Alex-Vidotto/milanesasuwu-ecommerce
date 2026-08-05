@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { Container, Box, Typography, CircularProgress, Alert } from '@mui/material';
+import { Container, Typography, Alert } from '@mui/material';
 import { useProducts } from '../hooks/useProducts';
 import { useCategories } from '../hooks/useCategories';
 import { usePagination } from '../hooks/usePagination';
-import CardProduct from '../components/CardProduct';
 import ProductFilters from '../components/ProductFilters';
 import PaginationControls from '../components/PaginationControls';
 import LoadingState from '../components/LoadingState';
@@ -18,7 +17,7 @@ const Productos = () => {
     const { products, loading, error, LIMIT } = useProducts(paginaActual, search, categoryId);
     const { categories, error: errorCategorias } = useCategories();
 
-    const handleSearchChange = (e) => {
+    const handleSearchChange = (e) => { //vuelve a la primera pagina cada vez que cambia el parametro de busqueda
         setSearch(e.target.value);
         setPaginaActual(1);
     };

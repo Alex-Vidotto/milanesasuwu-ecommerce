@@ -13,9 +13,9 @@ import { CssBaseline } from '@mui/material';
 ReactDOM.createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <UserProvider>
-        <CartProvider>
-          <CssBaseline />
+      <UserProvider> {/* Permite que cualquie parte de la app acceda a los datos del usuario sin pasar de un componente a otro */}
+        <CartProvider> {/* lo mismo pero para el carrito */}
+          <CssBaseline /> {/* permite que se vea igual en cualquier navegador */}
           <AppRoutes />
         </CartProvider>
       </UserProvider>

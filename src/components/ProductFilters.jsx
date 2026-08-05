@@ -2,7 +2,7 @@ import { Box, TextField, MenuItem } from '@mui/material';
 
 const ProductFilters = ({ search, handleSearchChange, categoryId, handleCategoryChange, categories }) => {
 
-    const categoriasConfiables = {
+    const categoriasConfiables = { //con esto se filtra las categoria falopas
         "Clothes": "Ropa",
         "Furniture": "Muebles",
         "Toys": "Juguetes",

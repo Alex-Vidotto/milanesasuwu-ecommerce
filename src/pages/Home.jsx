@@ -1,7 +1,6 @@
 import { Container, Typography, Box, Button, CircularProgress, Alert } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { useProducts } from '../hooks/useProducts';
-import CardProduct from '../components/CardProduct';
 import LoadingState from '../components/LoadingState';
 import ProductGrid from '../components/ProductGrid';
 

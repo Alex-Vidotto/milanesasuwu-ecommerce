@@ -8,3 +8,5 @@ export const useCategories = () => {
     );
     return { categories: categories || [], loading, error };
 };
+
+//esto solo sirve para el filtro de productos en la pagina productos.jsx

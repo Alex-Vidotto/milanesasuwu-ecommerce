@@ -1,6 +1,6 @@
 import { Container, Typography, Box, Alert, Button } from '@mui/material';
 
-const AuthFormLayout = ({ title, error, success, onSubmit, children, submitText }) => {
+const AuthFormLayout = ({ title, error, success, onSubmit, children, submitText }) => { //lo que resive para las plantilas
     return (
         <Container maxWidth="xs">
             <Box sx={{ mt: { xs: 4, sm: 8 }, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>

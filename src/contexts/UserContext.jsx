@@ -2,13 +2,13 @@ import { createContext, useState, useContext } from 'react';
 
 export const UserContext = createContext();
 
-export const UserProvider = ({ children }) => {
+export const UserProvider = ({ children }) => { //revisa si hay usuarios guardados, si hay se loguea
     const [usuario, setUsuario] = useState(() => {
         const stored = localStorage.getItem('usuarioActivo');
         return stored ? JSON.parse(stored) : null;
     });
 
-    const login = (email, password) => {
+    const login = (email, password) => { //busca usuario si exites lo inicia y sino muestra el mensaje de success false
 
         const usuariosGuardados = JSON.parse(localStorage.getItem('usuariosRegistrados')) || [];
 
