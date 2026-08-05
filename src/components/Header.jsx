@@ -1,14 +1,26 @@
-import { AppBar, Toolbar, Typography, Button, Badge, Box } from '@mui/material';
+import { useState } from 'react';
+import { AppBar, Toolbar, Typography, Button, Badge, Box, IconButton, Menu, MenuItem } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
+import MenuIcon from '@mui/icons-material/Menu';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import { useCart } from '../contexts/CartContext';
 import { useUser } from '../contexts/UserContext';
-
 
 const Header = () => {
     const { carrito } = useCart();
     const { usuario, logout } = useUser();
     const navigate = useNavigate();
+
+    const [anchorEl, setAnchorEl] = useState(null);
+    const open = Boolean(anchorEl);
+
+    const handleMenuClick = (event) => {
+        setAnchorEl(event.currentTarget);
+    };
+
+    const handleMenuClose = () => {
+        setAnchorEl(null);
+    };
 
     return (
         <AppBar position="static" color="primary">
@@ -43,7 +55,7 @@ const Header = () => {
                     MilanesasUwU Store
                 </Typography>
 
-                <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+                <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 2, alignItems: 'center' }}>
                     <Button color="inherit" component={Link} to="/">Home</Button>
                     <Button color="inherit" component={Link} to="/productos">Productos</Button>
                     <Button color="inherit" component={Link} to="/contacto">Contacto</Button>
@@ -61,12 +73,35 @@ const Header = () => {
                             <Button color="inherit" component={Link} to="/registro">Registro</Button>
                         </>
                     )}
+                </Box>
 
-                    <Button color="inherit" component={Link} to="/carrito">
-                        <Badge badgeContent={carrito.reduce((acc, item) => acc + item.cantidad, 0)} color="secondary">
-                            <ShoppingCartIcon />
-                        </Badge>
-                    </Button>
+                <Button color="inherit" component={Link} to="/carrito">
+                    <Badge badgeContent={carrito.reduce((acc, item) => acc + item.cantidad, 0)} color="secondary">
+                        <ShoppingCartIcon />
+                    </Badge>
+                </Button>
+
+                <Box sx={{ display: { xs: 'flex', md: 'none' } }}>
+                    <IconButton color="inherit" onClick={handleMenuClick}>
+                        <MenuIcon />
+                    </IconButton>
+                    <Menu anchorEl={anchorEl} open={open} onClose={handleMenuClose}>
+                        <MenuItem onClick={handleMenuClose} component={Link} to="/">Home</MenuItem>
+                        <MenuItem onClick={handleMenuClose} component={Link} to="/productos">Productos</MenuItem>
+                        <MenuItem onClick={handleMenuClose} component={Link} to="/contacto">Contacto</MenuItem>
+
+                        {usuario ? (
+                            <>
+                                <MenuItem onClick={handleMenuClose} component={Link} to="/perfil">Perfil</MenuItem>
+                                <MenuItem onClick={() => { handleMenuClose(); logout(); navigate('/'); }}>Cerrar sesión</MenuItem>
+                            </>
+                        ) : (
+                            <>
+                                <MenuItem onClick={handleMenuClose} component={Link} to="/login">Login</MenuItem>
+                                <MenuItem onClick={handleMenuClose} component={Link} to="/registro">Registro</MenuItem>
+                            </>
+                        )}
+                    </Menu>
                 </Box>
             </Toolbar>
         </AppBar>

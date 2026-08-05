@@ -1,11 +1,18 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import { createContext, useState, useContext, useEffect } from 'react';
 
 export const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
     const [carrito, setCarrito] = useState(() => {
         const stored = localStorage.getItem('carrito');
-        return stored ? JSON.parse(stored) : [];
+        if (stored) {
+            try {
+                return JSON.parse(stored);
+            } catch (error) {
+                console.error(error);
+                return [];
+            }
+        }
     });
     const [total, setTotal] = useState(0);
 

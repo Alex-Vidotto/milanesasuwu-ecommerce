@@ -1,5 +1,18 @@
 const BASE_URL = import.meta.env.VITE_API_URL || 'https://api.escuelajs.co/api/v1';
 
+const fetchSeguro = async (url, mensajeError) => {
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(mensajeError);
+        return response.json();
+    } catch (err) {
+        if (err.name === 'TypeError') {
+            throw new Error('No se pudo conectar con el servidor. Verifica internet.');
+        }
+        throw err;
+    }
+};
+
 export const apiService = {
     getProducts: async (limit = 8, offset = 0, title = '', categoryId = '') => {
         let url = `${BASE_URL}/products?limit=${limit}&offset=${offset}`;
@@ -8,23 +21,17 @@ export const apiService = {
             url += `&title=${encodeURIComponent(title)}`;
         }
         if (categoryId) {
-            url += `&categoryId=${categoryId}`;
+            url += `&categoryId=${encodeURIComponent(categoryId)}`;
         }
 
-        const response = await fetch(url);
-        if (!response.ok) throw new Error('Error al obtener productos desde el servidor');
-        return response.json();
+        return fetchSeguro(url, 'error al obtener los productos desde el servidor');
     },
 
     getProductById: async (id) => {
-        const response = await fetch(`${BASE_URL}/products/${id}`);
-        if (!response.ok) throw new Error('Error al obtener el detalle del producto');
-        return response.json();
+        return fetchSeguro(`${BASE_URL}/products/${id}`, 'error al obtener el detalle del producto');
     },
 
     getCategories: async () => {
-        const response = await fetch(`${BASE_URL}/categories`);
-        if (!response.ok) throw new Error('Error al obtener las categorias de los productos');
-        return response.json();
+        return fetchSeguro(`${BASE_URL}/categories`, 'Error al obtener las categorias de los productos');
     }
 };

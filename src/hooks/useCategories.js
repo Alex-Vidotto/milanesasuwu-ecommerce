@@ -1,25 +1,10 @@
-import { useState, useEffect } from 'react';
 import { apiService } from '../services/api';
+import { useFetch } from './useFetch';
 
 export const useCategories = () => {
-    const [categories, setCategories] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-
-    useEffect(() => {
-        const fetchCategories = async () => {
-            try {
-                const data = await apiService.getCategories();
-                setCategories(data);
-                setError(null);
-            } catch (err) {
-                setError("Error al cargar las categorias");
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchCategories();
-    }, []);
-
-    return { categories, loading, error };
+    const { data: categories, loading, error } = useFetch(
+        () => apiService.getCategories(),
+        []
+    );
+    return { categories: categories || [], loading, error };
 };

@@ -1,6 +1,6 @@
-import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Layout from '../components/Layout';
+import ProtectedRoute from '../components/ProtectedRoute';
 
 import Home from '../pages/Home';
 import Productos from '../pages/Productos';
@@ -24,7 +24,9 @@ const AppRoutes = () => {
         <Route path="login" element={<Login />} />
         <Route path="registro" element={<Registro />} />
         <Route path="carrito" element={<Carrito />} />
-        <Route path="perfil" element={<Perfil />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="perfil" element={<Perfil />} />
+        </Route>
         <Route path="contacto" element={<Contacto />} />
         <Route path="*" element={<NotFound />} />
       </Route>

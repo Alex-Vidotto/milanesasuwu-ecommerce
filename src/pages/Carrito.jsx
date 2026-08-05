@@ -19,13 +19,13 @@ const Carrito = () => {
     }
 
     const handleEliminarItem = (id) => {
-        if (window.confirm("Esta seguro de eliminar todos los elementos de este producto?")) {
+        if (window.confirm("Esta seguro de eliminar este producto?")) {
             eliminarProducto(id);
         }
     };
 
     const handleVaciar = () => {
-        if (window.confirm("Estas seguro de eliminar del carrito este producto?")) {
+        if (window.confirm("Estas seguro de eliminar todos los productos?")) {
             vaciarCarrito();
         }
     };

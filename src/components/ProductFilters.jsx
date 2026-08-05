@@ -6,7 +6,7 @@ const ProductFilters = ({ search, handleSearchChange, categoryId, handleCategory
         "Clothes": "Ropa",
         "Furniture": "Muebles",
         "Toys": "Juguetes",
-        "majito estuvo aqui": "Zapatos",
+        "Shoes": "Zapatos",
         "Computer Category": "Computación",
         "Stationary": "Librería",
         "Mob": "Celulares"

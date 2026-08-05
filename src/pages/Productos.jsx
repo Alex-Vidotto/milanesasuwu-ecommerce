@@ -6,6 +6,8 @@ import { usePagination } from '../hooks/usePagination';
 import CardProduct from '../components/CardProduct';
 import ProductFilters from '../components/ProductFilters';
 import PaginationControls from '../components/PaginationControls';
+import LoadingState from '../components/LoadingState';
+import ProductGrid from '../components/ProductGrid';
 
 const Productos = () => {
     const [search, setSearch] = useState('');
@@ -42,22 +44,11 @@ const Productos = () => {
                 categories={categories}
             />
 
-            {loading && (
-                <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', my: 4 }}>
-                    <CircularProgress />
-                    <Typography variant="body1" color="text.secondary" sx={{ mt: 2 }}>Cargando productos...</Typography>
-                </Box>
-            )}
+            {loading && <LoadingState message="Cargando productos..." />}
             {error && <Alert severity="error">{error}</Alert>}
 
             {!loading && !error && (
-                <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1fr 1fr 1fr' }, gap: 3, mb: 4 }}>
-                    {products.map((prod) => (
-                        <Box key={prod.id}>
-                            <CardProduct producto={prod} />
-                        </Box>
-                    ))}
-                </Box>
+                <ProductGrid products={products} />
             )}
 
             {!loading && !error && (products.length > 0 || paginaActual > 1) && (

@@ -3,6 +3,7 @@ import { Container, Typography, Button, Box, CircularProgress, Alert, Snackbar }
 import { useCart } from '../contexts/CartContext';
 import { useProductDetail } from '../hooks/useProductDetail';
 import { useState } from 'react';
+import LoadingState from '../components/LoadingState';
 
 const DetalleProductos = () => {
     const { id } = useParams();
@@ -17,12 +18,7 @@ const DetalleProductos = () => {
         setProductoAgregado(true)
     }
 
-    if (loading) return (
-        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mt: 8 }}>
-            <CircularProgress />
-            <Typography variant="body1" color="text.secondary" sx={{ mt: 2 }}>Cargando producto...</Typography>
-        </Box>
-    );
+    if (loading) return <LoadingState message="Cargando producto..." />;
     if (error || !producto) return <Container sx={{ mt: 4 }}><Alert severity="error">Producto no encontrado</Alert></Container>;
 
     return (
